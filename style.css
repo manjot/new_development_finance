@@ -1,0 +1,246 @@
+:root {
+    --bg-dark: #0a0e17;
+    --bg-light: #f4f3ed;
+    --text-light: #ffffff;
+    --text-dark: #1b1d22;
+    --accent: #d4af37;
+    --accent-bg: #e6e4dc;
+    --highlight: #2c3e50;
+    --spv-bg: #f5f4ef;
+    --node-bg: #1e2220;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--bg-light);
+}
+
+/* Header */
+header {
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+
+header .logo { font-weight: 700; font-size: 1.3rem; letter-spacing: 1px; }
+header .contact a { color: var(--text-light); font-size: 0.95rem; opacity: 0.8; text-decoration: none; transition: opacity 0.3s; }
+header .contact a:hover { opacity: 1; }
+
+/* Base HTML Slide Styling */
+.html-slide {
+    padding: 100px 20px;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    border-bottom: 2px solid #222;
+}
+
+/* 1. Hero Slide */
+.hero-slide {
+    background-image: url('assets/hero_bg.jpg');
+    align-items: center;
+    justify-content: flex-end;
+    padding: 100px 10vw;
+}
+
+.hero-box-container {
+    position: relative;
+    max-width: 650px;
+    z-index: 2;
+    margin-right: 5vw;
+}
+
+.hero-bracket {
+    position: absolute;
+    top: -30px;
+    left: -40px;
+    width: 250px;
+    height: 180px;
+    border-top: 25px solid rgba(255, 255, 255, 0.6);
+    border-left: 25px solid rgba(255, 255, 255, 0.6);
+    z-index: 3;
+    pointer-events: none;
+}
+
+.hero-content {
+    position: relative;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 70px 60px;
+    color: var(--text-light);
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+.hero-content h1 { font-size: 2.8rem; margin-bottom: 25px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; line-height: 1.2; }
+.hero-content p { font-size: 1.2rem; font-style: italic; opacity: 0.9; line-height: 1.8; letter-spacing: 0.5px; }
+
+/* 2. About Slide */
+.about-slide {
+    background-image: url('assets/about_bg.jpg');
+}
+
+.about-slide::before {
+    display: none;
+}
+
+.about-box-container {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    z-index: 2;
+}
+
+.beige-box {
+    position: absolute;
+    background-color: #eeebe1;
+    z-index: 1;
+}
+
+.beige-box.top-left {
+    top: -40px;
+    left: -40px;
+    width: 300px;
+    height: 300px;
+}
+
+.beige-box.bottom-right {
+    bottom: -40px;
+    right: -40px;
+    width: 300px;
+    height: 300px;
+}
+
+.about-content {
+    position: relative; z-index: 2;
+    background: rgba(50, 54, 50, 0.95);
+    color: var(--text-light);
+    padding: 60px 80px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    text-align: center;
+}
+
+.about-content h2 { font-size: 2.8rem; margin-bottom: 30px; font-weight: 400; letter-spacing: 1px; }
+.about-content p { font-size: 1.1rem; line-height: 1.6; margin-bottom: 20px; text-align: center; }
+
+/* 3. SPV Slide */
+.spv-slide {
+    background-color: var(--spv-bg);
+    flex-direction: column;
+}
+
+.spv-slide h2 {
+    text-align: center; font-size: 2.5rem; margin-bottom: 50px; color: var(--text-dark); line-height: 1.3;
+}
+
+.spv-diagram {
+    position: relative; width: 600px; height: 600px; margin: 0 auto;
+}
+
+.spv-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 130px; height: 130px; border-radius: 50%;
+    background: var(--node-bg); color: #fff; display: flex; align-items: center; justify-content: center;
+    text-align: center; font-weight: bold; font-size: 0.9rem; z-index: 3;
+    border: 3px solid #ccc;
+}
+
+.spv-node {
+    position: absolute; width: 140px; height: 140px; border-radius: 50%;
+    background: var(--node-bg); color: #fff; display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 0.85rem; padding: 10px; z-index: 2;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.node-1 { top: 0; left: 50%; transform: translateX(-50%); }
+.node-2 { top: 20%; right: 0; }
+.node-3 { bottom: 20%; right: 0; }
+.node-4 { bottom: 0; left: 50%; transform: translateX(-50%); }
+.node-5 { bottom: 20%; left: 0; }
+.node-6 { top: 20%; left: 0; }
+
+.spv-arrows-svg {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;
+    pointer-events: none;
+}
+
+/* 4. Members Slide */
+.members-slide {
+    background-color: var(--spv-bg);
+    flex-direction: column;
+}
+
+.members-slide h2 { font-size: 2.5rem; margin-bottom: 50px; text-align: center; }
+
+.members-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px; width: 100%; max-width: 1200px; padding: 0 20px;
+    margin: 0 auto;
+}
+
+.member-box {
+    background-color: #151a1e; color: #fff; padding: 15px 10px;
+    text-align: center; font-size: 0.95rem; font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: center;
+}
+
+/* 5. Contact Slide */
+.contact-slide {
+    background-image: url('assets/contact_bg.jpg');
+    justify-content: flex-start; padding-left: 10vw;
+}
+
+.contact-slide::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+}
+
+.contact-card {
+    position: relative; z-index: 1;
+    background: rgba(20, 25, 30, 0.9); color: #fff;
+    padding: 50px; max-width: 500px;
+    border-left: 8px solid rgba(255,255,255,0.7);
+    border-top: 8px solid rgba(255,255,255,0.7);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+}
+
+.contact-card h2 { font-size: 2rem; margin-bottom: 20px; line-height: 1.2; }
+.contact-card p { font-size: 1.1rem; line-height: 1.6; }
+.mt-4 { margin-top: 25px; }
+
+/* Footer */
+footer { background-color: #05070a; color: #888; padding: 20px; text-align: center; font-size: 0.9rem; }
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    header { flex-direction: column; gap: 15px; text-align: center; padding: 15px 20px; }
+    .hero-content h1 { font-size: 2.2rem; }
+    .about-content { padding: 30px; }
+    .about-content h2 { font-size: 2rem; }
+    
+    .spv-diagram { width: 300px; height: 300px; transform: scale(0.6); }
+    
+    .members-grid { grid-template-columns: repeat(2, 1fr); }
+    .contact-slide { justify-content: center; padding: 20px; }
+}
